@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="智拓公司教程中心。用清晰、可复制的步骤，把 Mac、SSH、Codex 与团队工作空间接到一起。">
+    <meta name="robots" content="noindex,nofollow,noarchive">
+    <meta name="theme-color" content="#f7f5f1">
+    <title>智拓公司教程中心 · Mac 与 SSH 互联</title>
+    <link rel="stylesheet" href="./styles.css">
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">跳到主要内容</a>
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="brand" href="./" aria-label="智拓公司教程中心首页">
+          <span class="brand-mark" aria-hidden="true">知</span>
+          <span>
+            <strong>智拓公司教程中心</strong>
+            <small>Mac · Codex · 团队工作空间</small>
+          </span>
+        </a>
+        <div class="header-actions">
+          <label class="search-box" for="guide-search">
+            <span aria-hidden="true">⌕</span>
+            <span class="visually-hidden">搜索教程</span>
+            <input id="guide-search" type="search" placeholder="搜索教程" autocomplete="off">
+            <kbd>/</kbd>
+          </label>
+          <button class="theme-button" id="theme-toggle" type="button" aria-pressed="false">
+            <span aria-hidden="true">◐</span>
+            <span class="theme-label">深色</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <div class="layout-shell">
+      <aside class="sidebar" aria-label="教程目录">
+        <div class="sidebar-heading">
+          <span>教程目录</span>
+          <span class="count">04 篇</span>
+        </div>
+        <nav class="side-nav" aria-label="公司教程专题">
+          <a class="side-link active" href="#ssh-first" data-topic="机器互联">
+            <span class="side-index">01</span>
+            <span><strong>Mac 与 SSH 互联</strong><small>第一个教程</small></span>
+          </a>
+          <a class="side-link" href="#codex-context" data-topic="Codex 与工作空间">
+            <span class="side-index">02</span>
+            <span><strong>把主机接入 Codex 上下文</strong><small>准备中</small></span>
+          </a>
+          <a class="side-link" href="#access-control" data-topic="账号与权限">
+            <span class="side-index">03</span>
+            <span><strong>账号、密钥与权限</strong><small>准备中</small></span>
+          </a>
+          <a class="side-link" href="#troubleshooting" data-topic="发布与排障">
+            <span class="side-index">04</span>
+            <span><strong>连接排障与回滚</strong><small>准备中</small></span>
+          </a>
+        </nav>
+        <div class="sidebar-note">
+          <span class="note-dot" aria-hidden="true"></span>
+          <p>教程会持续补充。每篇都按“准备、操作、验证、收尾”整理。</p>
+        </div>
+      </aside>
+
+      <main id="main-content" tabindex="-1">
+        <section class="intro" aria-labelledby="page-title">
+          <div>
+            <p class="section-kicker">公司教程 / 机器互联</p>
+            <h1 id="page-title">让每一台 Mac<br><em>说得上话</em></h1>
+            <p class="intro-copy">这是公司的第一篇连接教程。照着做，你可以从自己的 Mac Mini 连接到另一台 Mac，让后续的 Codex 和公司脚本拥有清楚、可审计的主机边界。</p>
+          </div>
+          <div class="intro-meta">
+            <span class="status-label"><span class="status-dot" aria-hidden="true"></span>已发布</span>
+            <span>阅读约 8 分钟</span>
+            <span>适用于 macOS</span>
+          </div>
+        </section>
+
+        <section class="quick-start" aria-labelledby="quick-title">
+          <div class="quick-heading">
+            <div>
+              <p class="section-kicker">先看结论</p>
+              <h2 id="quick-title">你需要准备三样东西</h2>
+            </div>
+            <a class="text-link" href="#ssh-first">直接开始 →</a>
+          </div>
+          <div class="quick-grid">
+            <article class="quick-item">
+              <span class="quick-number">A</span>
+              <div><h3>接收端 Mac</h3><p>打开“远程登录”，确认允许哪个 macOS 用户登录。</p></div>
+            </article>
+            <article class="quick-item">
+              <span class="quick-number">B</span>
+              <div><h3>连接端 Mac Mini</h3><p>准备自己的 SSH 密钥，只把 <code>.pub</code> 公钥交给对方。</p></div>
+            </article>
+            <article class="quick-item">
+              <span class="quick-number">C</span>
+              <div><h3>一条安全路径</h3><p>优先使用公司内网或 Tailscale，避免把 22 端口暴露到公网。</p></div>
+            </article>
+          </div>
+        </section>
+
+        <div class="content-grid">
+          <article class="article" data-topic="机器互联" id="ssh-first">
+            <div class="article-heading">
+              <div>
+                <p class="section-kicker">01 / 机器互联</p>
+                <h2>从 Mac Mini 发起第一条 SSH 连接</h2>
+              </div>
+              <span class="article-tag">基础教程</span>
+            </div>
+
+            <p class="lead">SSH 是一条加密的终端通道。它只负责让你进入另一台电脑，权限仍由接收端的 macOS 用户、文件权限和网络边界决定。</p>
+
+            <section class="ui-flow" aria-labelledby="ui-flow-title">
+              <div class="ui-flow-heading"><div><p class="section-kicker">如果你使用连接页面</p><h3 id="ui-flow-title">按截图里的路径添加一台 Mac</h3></div><span class="ui-flow-label">界面操作</span></div>
+              <ol>
+                <li><span>1</span><strong>打开“连接”</strong><small>切换到 <b>SSH</b> 页签。</small></li>
+                <li><span>2</span><strong>点击“添加”</strong><small>来源是当前 Mac Mini，目标是朋友的 Mac。</small></li>
+                <li><span>3</span><strong>填写连接资料</strong><small>名称、主机名或 IP、macOS 用户名、端口 22、私钥路径。</small></li>
+                <li><span>4</span><strong>看到“已连接”</strong><small>再开始读取工作目录或交给 Codex 使用。</small></li>
+              </ol>
+            </section>
+
+            <section class="step-section" aria-labelledby="host-title">
+              <div class="step-title"><span class="step-index">01</span><div><h3 id="host-title">接收端 Mac 要做什么</h3><p>朋友的电脑，或公司指定的工作主机。</p></div></div>
+              <ol class="instruction-list">
+                <li><strong>打开远程登录。</strong>进入“系统设置 → 通用 → 共享 → 远程登录”，打开开关，并在“允许访问”里只添加需要登录的 macOS 用户。</li>
+                <li><strong>记下主机地址。</strong>同一局域网可使用局域网 IP。使用 Tailscale 时，优先使用 Tailscale IP 或设备名。不要把截图里的示例设备名直接照抄。</li>
+                <li><strong>只交付公钥。</strong>连接方把自己的 <code>id_ed25519.pub</code> 内容发给接收方。接收方把它追加到目标用户的 <code>~/.ssh/authorized_keys</code>。</li>
+              </ol>
+              <div class="code-block copyable">
+                <div class="code-header"><span>接收端检查权限</span><button type="button" class="copy-button" command="--copy" commandfor="host-permissions" aria-label="复制接收端检查权限命令">复制</button><span class="copy-status" role="status"></span></div>
+                <pre id="host-permissions" tabindex="0"><code>chmod 700 ~/.ssh
+chmod 600 ~/.ssh/authorized_keys
+ls -ld ~/.ssh && ls -l ~/.ssh/authorized_keys</code></pre>
+              </div>
+            </section>
+
+            <section class="step-section" aria-labelledby="client-title">
+              <div class="step-title"><span class="step-index">02</span><div><h3 id="client-title">连接端 Mac Mini 要做什么</h3><p>你的工作电脑，后续的 Codex 任务和公司脚本都从这里发起。</p></div></div>
+              <ol class="instruction-list">
+                <li><strong>生成一把专用密钥。</strong>终端运行下面的命令。一路回车会使用默认路径，也可以按公司命名约定填写文件名。</li>
+                <li><strong>把公钥交给对方。</strong>只复制以 <code>ssh-ed25519</code> 开头的那一整行。私钥文件没有任何人需要，也不能粘贴到聊天、网页或工单里。</li>
+                <li><strong>首次连接时核对指纹。</strong>确认设备名、负责人和主机指纹后，再输入 <code>yes</code>。不认识的指纹变化要先停下来核对。</li>
+              </ol>
+              <div class="code-block copyable">
+                <div class="code-header"><span>生成密钥并查看公钥</span><button type="button" class="copy-button" command="--copy" commandfor="client-key" aria-label="复制生成密钥命令">复制</button><span class="copy-status" role="status"></span></div>
+                <pre id="client-key" tabindex="0"><code>ssh-keygen -t ed25519 -C "你的姓名@company"
+cat ~/.ssh/id_ed25519.pub</code></pre>
+              </div>
+            </section>
+
+            <section class="step-section" aria-labelledby="connect-title">
+              <div class="step-title"><span class="step-index">03</span><div><h3 id="connect-title">连接、验证、退出</h3><p>把下面的占位符换成实际值，不要把尖括号一起输入。</p></div></div>
+              <div class="code-block copyable">
+                <div class="code-header"><span>连接与只读验证</span><button type="button" class="copy-button" command="--copy" commandfor="connect-check" aria-label="复制连接与验证命令">复制</button><span class="copy-status" role="status"></span></div>
+                <pre id="connect-check" tabindex="0"><code>ssh &lt;macOS用户名&gt;@&lt;主机名或IP&gt;
+hostname
+whoami
+pwd
+exit</code></pre>
+              </div>
+              <p class="callout"><strong>验证通过的标志</strong>远端提示符出现，<code>hostname</code> 显示的是对方主机，<code>whoami</code> 是预先允许的用户，输入 <code>exit</code> 能干净退出。</p>
+            </section>
+
+            <section class="step-section" aria-labelledby="port-title">
+              <div class="step-title"><span class="step-index">04</span><div><h3 id="port-title">端口和网络怎么设置</h3><p>先缩小暴露面，再处理连通性。</p></div></div>
+              <div class="port-table-wrap" role="region" aria-label="SSH 端口设置表" tabindex="0">
+                <table class="port-table">
+                  <thead><tr><th>场景</th><th>接收端需要</th><th>路由器需要</th><th>建议</th></tr></thead>
+                  <tbody>
+                    <tr><th scope="row">同一局域网</th><td>开启远程登录，允许 TCP 22</td><td>不需要端口转发</td><td><span class="table-status safe">首选</span></td></tr>
+                    <tr><th scope="row">公司 Tailscale</th><td>开启远程登录，走 Tailscale IP</td><td>不需要公网转发</td><td><span class="table-status safe">推荐</span></td></tr>
+                    <tr><th scope="row">跨公网直连</th><td>开启远程登录，限制来源 IP</td><td>转发 TCP 22 到指定 Mac</td><td><span class="table-status warn">谨慎</span></td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <ul class="plain-list">
+                <li>macOS 防火墙开启时，确认“远程登录”已被允许。只改当前主机的规则，不要为了测试关闭整台电脑的防火墙。</li>
+                <li>公网直连只有在网络负责人明确批准时使用。若必须转发，限制来源 IP，使用密钥登录并保留回滚记录。</li>
+                <li>改端口号不能代替访问控制。公司内网或 Tailscale 可以让 SSH 只在受控网络里可见。</li>
+              </ul>
+            </section>
+
+            <section class="step-section" aria-labelledby="prompt-title">
+              <div class="step-title"><span class="step-index">05</span><div><h3 id="prompt-title">发给朋友的提示词</h3><p>这段话可以直接复制给朋友，或交给他的 Codex 做准备检查。</p></div></div>
+              <div class="prompt-box copyable">
+                <div class="prompt-heading"><span>可复制提示词</span><button type="button" class="copy-button" command="--copy" commandfor="friend-prompt" aria-label="复制发给朋友的提示词">复制</button><span class="copy-status" role="status"></span></div>
+                <pre id="friend-prompt" tabindex="0"><code>你是我的 Mac SSH 配置助手。请先只读检查，不要修改防火墙、路由器、用户权限或 SSH 配置。
+
+目标：让我从 Mac Mini 连接到这台 Mac，供公司内部 Codex 和公司脚本使用。
+请帮我确认：
+1. 这台 Mac 的主机名、当前用户名和局域网 / Tailscale 地址；
+2. “远程登录”是否已开启，以及允许登录的用户；
+3. 当前网络属于同一局域网、Tailscale 还是公网；
+4. TCP 22 是否只对受控网络可见；
+5. 我应该把哪一段 authorized_keys 公钥交给对方。
+
+请先输出检查结果和风险，再给出最小变更步骤。不要索要或打印任何私钥、密码、令牌和完整配置文件。</code></pre>
+              </div>
+            </section>
+
+            <section class="step-section" aria-labelledby="reference-title">
+              <div class="step-title"><span class="step-index">06</span><div><h3 id="reference-title">截图怎么读</h3><p>附件是连接列表的参考界面，设备名和在线状态属于示例。</p></div></div>
+              <div class="reference-grid">
+                <figure><img src="./assets/ssh-connection-reference-1.png" alt="SSH 连接列表示例，展示多个 Mac 设备及其连接状态"><figcaption>两张附件内容相同，这里只展示一份。设备名和状态仅作界面示例，不要直接照抄。</figcaption></figure>
+              </div>
+            </section>
+
+            <section class="checklist" aria-labelledby="done-title">
+              <div><p class="section-kicker">收尾</p><h3 id="done-title">连接完成后，留下这份记录</h3></div>
+              <ul>
+                <li><span aria-hidden="true">✓</span>连接双方和负责人</li>
+                <li><span aria-hidden="true">✓</span>主机名、网络路径和端口范围</li>
+                <li><span aria-hidden="true">✓</span>公钥添加时间、撤销方式和验证结果</li>
+              </ul>
+            </section>
+          </article>
+
+          <aside class="article-rail" aria-label="本篇教程导航">
+            <div class="rail-card">
+              <p class="section-kicker">本篇目录</p>
+              <nav aria-label="本篇教程章节">
+                <a href="#host-title">接收端 Mac</a>
+                <a href="#client-title">连接端 Mac Mini</a>
+                <a href="#connect-title">连接与验证</a>
+                <a href="#port-title">端口和网络</a>
+                <a href="#prompt-title">给朋友的提示词</a>
+                <a href="#reference-title">截图参考</a>
+              </nav>
+            </div>
+            <div class="rail-note">
+              <strong>遇到问题？</strong>
+              <p>先记下终端里完整的错误行、连接时间和网络路径，再找教程维护人。不要直接粘贴私钥或完整配置。</p>
+            </div>
+          </aside>
+        </div>
+
+        <section class="upcoming" aria-labelledby="upcoming-title">
+          <div><p class="section-kicker">后续专题</p><h2 id="upcoming-title">教程会继续长在这里</h2></div>
+          <div class="upcoming-list">
+            <a id="codex-context" href="#codex-context"><span>03</span><strong>把主机接入 Codex 上下文</strong><small>工作目录、权限与会话边界</small></a>
+            <a id="access-control" href="#access-control"><span>04</span><strong>账号、密钥与权限</strong><small>公钥轮换、撤销与记录</small></a>
+            <a id="troubleshooting" href="#troubleshooting"><span>05</span><strong>连接排障与回滚</strong><small>超时、指纹变化和快速恢复</small></a>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <footer class="site-footer">
+      <div><strong>智拓公司教程中心</strong><span>内部教程 · 持续更新</span></div>
+      <span>本页只提供操作指引，不会替你执行 SSH 或修改电脑设置。</span>
+    </footer>
+    <script src="./app.js" defer></script>
+  </body>
+</html>
